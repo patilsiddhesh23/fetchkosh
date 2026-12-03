@@ -398,6 +398,8 @@ footer .brand img { width: 26px; height: 26px; }
 .ns.show { opacity: 1; transform: none; pointer-events: auto; }
 /* While the next steps are open, the Buy Me a Coffee widget's own message bubble steps aside (its button stays). */
 body.ns-open #bmc-wbtn + div { display: none !important; }
+/* The coffee widget is for computers only (it isn't even loaded on phones); a desktop window made narrow hides it too. */
+@media (max-width: 899px) { #bmc-wbtn, #bmc-wbtn + div, #bmc-iframe { display: none !important; } }
 .ns-kick { color: var(--lav); font: 600 0.78rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; }
 .ns h3 { font-size: 1.35rem; margin: 2px 0 12px; }
 .ns ol { list-style: none; padding: 0; margin: 0; counter-reset: n; }
@@ -1329,7 +1331,22 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   }
 })();
 </script>
-<!-- Buy Me a Coffee: the floating button at the bottom right (its own script) -->
-<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="siddhesh23" data-description="Support me on Buy me a coffee!" data-message="Support my journey as an indie developer! ☕ I'm building VillaKosh, PrintKosh, FetchKosh, and BusKosh—useful digital tools designed to make everyday life easier. Every coffee helps me build, improve, and launch more ideas. Thank you for being part of the Kosh journey!" data-color="#BD5FFF" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+<!-- Buy Me a Coffee: the floating button at the bottom right (its own script), on a computer only.
+     On a phone its message bubble covers the page and looks like spam; the support section's button stays. -->
+<script>
+(function () {
+  if (!matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)").matches) return;
+  var s = document.createElement("script");
+  var a = { "data-name": "BMC-Widget", "data-cfasync": "false", "data-id": "siddhesh23",
+    "data-description": "Support me on Buy me a coffee!",
+    "data-message": "Support my journey as an indie developer! ☕ I'm building VillaKosh, PrintKosh, FetchKosh, and BusKosh—useful digital tools designed to make everyday life easier. Every coffee helps me build, improve, and launch more ideas. Thank you for being part of the Kosh journey!",
+    "data-color": "#BD5FFF", "data-position": "Right", "data-x_margin": "18", "data-y_margin": "18" };
+  for (var k in a) s.setAttribute(k, a[k]);
+  // The widget sets itself up on window's DOMContentLoaded, which has already passed: replay it for the widget.
+  s.onload = function () { window.dispatchEvent(new Event("DOMContentLoaded")); };
+  s.src = "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js";
+  document.body.appendChild(s);
+})();
+</script>
 </body>
 </html>
