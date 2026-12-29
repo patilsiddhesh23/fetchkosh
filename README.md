@@ -69,7 +69,7 @@ In our own test, a Steam game download went from **26.3 Mbps** over Wi-Fi alone 
 
 **Everyday**
 - **Browser extension** for Chrome, Edge and Brave: click download in the browser and FetchKosh takes it, with "Download started" and "Download complete" notices.
-- **Mini window:** a small card on top of your other windows shows each download, and says Completed when it's in.
+- **Mini window:** when a download starts, a small card shows its progress for 5 seconds, then hides by itself. It stays while your mouse is on it, and you can keep it open from the tray menu.
 - **Link expired? Keep going:** give FetchKosh a fresh link and it continues from where it stopped.
 - **Check the file:** see a finished file's SHA-256 and compare it with the one from the website.
 - **Download many:** paste a list of links, or `photo[001-100].jpg` for 100 numbered links.
@@ -143,7 +143,7 @@ Steam and Epic Games download a game over one connection. Game Boost lets them u
 - **The fastest server for each connection:** your Wi-Fi might fetch from one place and your phone's 5G from another.
 - **Checked pieces:** each Steam piece is checked before Steam gets it, and a piece from a slow or failing server comes from another one without Steam noticing.
 - **Find my best Steam region:** tests Steam's servers near you over each connection and tells you which download region to pick.
-- **Not getting more speed?** The Game Boost tab's **Check what's wrong** looks for the usual causes.
+- **Not getting more speed?** The Game Boost tab's **Check what's slow** looks for the usual causes.
 - **Nothing stays changed:** switch it off, or close FetchKosh, and Steam and Epic Games download the normal way again.
 
 In our test, a Steam download went from **26.3 Mbps** over Wi-Fi alone to **42.9 Mbps** with the phone's 5G added.
