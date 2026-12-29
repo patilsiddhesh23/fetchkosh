@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
 <style>
 /* ---------- Colours and type: change these to restyle the whole page ---------- */
 :root {
@@ -25,8 +25,10 @@
   --text: #D8D8D8;
   --bright: #f3f0f7;     /* headings */
   --muted: #9d95a8;
-  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Geist", "Segoe UI", system-ui, sans-serif;
+  --body: "Geist", "Segoe UI", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;   /* speeds, sizes, times */
+  --dim: #6f6878;        /* quiet marks: step numbers, idle lines */
   --wrap: 1200px;
 }
 * { box-sizing: border-box; }
@@ -35,31 +37,34 @@ html, body { overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
 body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.55 var(--body); -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--lav); text-underline-offset: 3px; }
+a { color: var(--bright); text-decoration-color: #5a5363; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--lav); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
-h1, h2, h3 { font-family: var(--display); color: var(--bright); margin: 0; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); line-height: 1.02; font-weight: 700; max-width: 15ch; }
-h2 { font-size: clamp(1.6rem, 2.7vw, 2.35rem); line-height: 1.1; font-weight: 650; max-width: 20ch; }
-h3 { font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; }
+h1, h2, h3 { font-family: var(--display); color: var(--bright); margin: 0; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 4.4vw, 3.9rem); line-height: 1.04; font-weight: 500; max-width: 15ch; letter-spacing: -0.035em; }
+h2 { font-size: clamp(1.6rem, 2.7vw, 2.35rem); line-height: 1.12; font-weight: 500; max-width: 22ch; letter-spacing: -0.02em; }
+h3 { font-size: 1.12rem; font-weight: 500; }
 p { margin: 0; }
 .lede { font-size: 1.1rem; max-width: 46ch; color: var(--text); }
-.num { font-variant-numeric: tabular-nums; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .nb { white-space: nowrap; }
 
 /* ---------- Top bar ---------- */
 .top { display: flex; align-items: center; gap: 28px; }
 header.top { padding-top: 24px; padding-bottom: 22px; }
-.brand { display: flex; align-items: center; gap: 11px; font: 650 1.25rem var(--display); color: var(--bright); text-decoration: none; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; gap: 11px; font: 600 1.2rem var(--display); color: var(--bright); text-decoration: none; }
 .brand img { width: 34px; height: 34px; }
 .top nav { margin-left: auto; display: flex; gap: 26px; }
 .top nav a { color: var(--muted); text-decoration: none; font-size: 0.97rem; }
 .top nav a:hover { color: var(--bright); }
 .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--purple); color: #fff; text-decoration: none;
-  font: 600 1rem var(--body); padding: 13px 20px; border-radius: 12px; border: 0; cursor: pointer; }
+  font: 500 1rem var(--body); padding: 12px 20px; border-radius: 10px; border: 0; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.14); transition: background-color .15s; }
 .btn:hover { background: #8d52d4; }
-.btn.small { padding: 9px 15px; font-size: 0.93rem; border-radius: 10px; }
-.btn.quiet { background: transparent; color: var(--bright); box-shadow: inset 0 0 0 1px #4a4257; }
+.btn.small { padding: 8px 14px; font-size: 0.93rem; border-radius: 8px; }
+.btn.quiet { background: var(--panel); color: var(--bright); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
 .btn.quiet:hover { background: var(--panel-2); }
 .btn svg { width: 19px; height: 19px; flex: none; }
 
@@ -72,7 +77,7 @@ header.top { padding-top: 24px; padding-bottom: 22px; }
 .fine { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
 
 /* The live demo: two connections flow into one file */
-.demo { overflow: hidden; margin-top: 48px; background: var(--panel); border: 1px solid var(--line); border-radius: 26px; padding: 30px 34px 22px; }
+.demo { overflow: hidden; margin-top: 48px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 32px 32px 24px; }
 .demo-grid { display: grid; grid-template-columns: minmax(210px, 1fr) 300px minmax(300px, 1.5fr); align-items: center; }
 .srcs { display: flex; flex-direction: column; justify-content: space-around; height: 220px; }
 .src { display: grid; grid-template-columns: 30px 1fr; column-gap: 14px; align-items: center; }
@@ -89,7 +94,8 @@ header.top { padding-top: 24px; padding-bottom: 22px; }
 .lines { position: relative; height: 220px; }
 .lines svg { width: 300px; height: 220px; display: block; }
 .lines .v { display: none; }
-.lines img { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; transform: translate(-50%, -50%); }
+.lines img { position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; transform: translate(-50%, -50%);
+  border-radius: 50%; padding: 8px; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
 .path { fill: none; stroke-width: 2; stroke-linecap: round; }
 .path.wifi { stroke: var(--purple); }
 .path.mob { stroke: var(--lav); opacity: .8; }
@@ -97,21 +103,23 @@ header.top { padding-top: 24px; padding-bottom: 22px; }
 .dot.wifi { fill: #a877e6; } .dot.mob { fill: var(--lav); } .dot.out { fill: #fff; }
 .mob-off .path.mob { stroke: #3a3442; opacity: 1; }
 .mob-off .dot.mob { display: none; }
-.file { overflow: hidden; min-width: 0; background: var(--ink); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.file { overflow: hidden; min-width: 0; border-left: 1px solid var(--line); padding: 8px 0 8px 32px; }
 .file-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; min-width: 0; }
 .file-name { color: var(--bright); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.total { font: 700 2.2rem/1 var(--display); color: var(--bright); white-space: nowrap; letter-spacing: -0.02em; }
+.total { font: 500 2.2rem/1 var(--mono); color: var(--bright); white-space: nowrap; letter-spacing: -0.03em; }
 .total small { font: 500 1rem var(--body); color: var(--muted); letter-spacing: 0; margin-left: 4px; }
 .bar { height: 8px; border-radius: 4px; background: #2a2630; margin: 16px 0 10px; overflow: hidden; }
-.bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--purple), var(--lav)); }
+/* Purple = the share that came over Wi-Fi, lavender = mobile data. --wifi is set by the script. */
+.bar i { display: block; height: 100%; width: 0; border-radius: 4px;
+  background: linear-gradient(90deg, var(--purple) 0 var(--wifi, 56%), var(--lav) var(--wifi, 56%) 100%); }
 .file-stats { display: flex; justify-content: space-between; gap: 14px; color: var(--muted); font-size: 0.95rem; }
 .file-stats > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.file-done { color: var(--lav); }
+.file-done { color: var(--bright); }
 .demo-fit { position: relative; }
 .demo.fitted .demo-grid { position: absolute; left: 0; top: 0; width: 716px; grid-template-columns: 214px 200px 1fr; transform-origin: 0 0; font-size: 22px; }
 .demo.fitted .srcs, .demo.fitted .lines { height: 160px; }
 .demo.fitted .lines svg { width: 200px; height: 160px; }
-.demo.fitted .lines img { width: 54px; height: 54px; }
+.demo.fitted .lines img { width: 62px; height: 62px; }
 .demo.fitted .src { grid-template-columns: 30px 1fr; column-gap: 10px; }
 .demo.fitted .src b { font-size: 21px; }
 .demo.fitted .src svg { width: 32px; height: 32px; }
@@ -120,13 +128,28 @@ header.top { padding-top: 24px; padding-bottom: 22px; }
 .demo.fitted .switch { width: 50px; height: 30px; border-radius: 15px; }
 .demo.fitted .switch::after { top: 3px; left: 23px; width: 24px; height: 24px; }
 .demo.fitted .switch[aria-checked="false"]::after { left: 3px; }
-.demo.fitted .file { padding: 22px; border-radius: 20px; }
+.demo.fitted .file { padding: 8px 0 8px 24px; }
 .demo.fitted .file-name { font-size: 19px; }
 .demo.fitted .total { font-size: 44px; }
 .demo.fitted .total small { font-size: 20px; }
 .demo.fitted .bar { height: 10px; margin: 18px 0 12px; }
 .demo.fitted .file-stats { font-size: 17px; white-space: nowrap; }
-.demo-note { margin-top: 18px; color: var(--muted); font-size: 0.88rem; }
+.demo-note { margin-top: 20px; color: var(--muted); font-size: 0.88rem; }
+.demo.stacked .demo-grid { grid-template-columns: minmax(0, 1fr); }
+.demo.stacked .srcs { flex-direction: row; justify-content: space-between; height: auto; gap: 12px; }
+.demo.stacked .src { grid-template-columns: 24px auto; column-gap: 8px; }
+.demo.stacked .src svg { width: 22px; height: 22px; }
+.demo.stacked .src b, .demo.stacked .src .spd { white-space: nowrap; font-size: 0.94rem; }
+.demo.stacked .src-line { gap: 8px; }
+.demo.stacked .switch { width: 38px; height: 22px; }
+.demo.stacked .switch::after { width: 16px; height: 16px; left: 19px; }
+.demo.stacked .switch[aria-checked="false"]::after { left: 3px; }
+.demo.stacked .lines { height: 112px; }
+.demo.stacked .lines svg.h { display: none; }
+.demo.stacked .lines svg.v { display: block; width: 100%; height: 112px; }
+.demo.stacked .lines img { width: 52px; height: 52px; top: 51.7%; }
+.demo.stacked .file { border-left: 0; border-top: 1px solid var(--line); padding: 16px 0 0; margin-top: 8px; }
+.demo.stacked .total { font-size: 1.8rem; }
 
 /* ---------- Sections ---------- */
 section.part { padding-top: 96px; }
@@ -137,8 +160,17 @@ section.part { padding-top: 96px; }
 .points { list-style: none; padding: 0; margin: 28px 0 0; max-width: 46ch; }
 .points li { padding: 14px 0; border-top: 1px solid var(--line); }
 .points li b { color: var(--bright); font-weight: 600; }
-.where { display: inline-flex; align-items: center; gap: 9px; color: var(--lav); font-weight: 500; margin-bottom: 16px; }
-.where svg { width: 22px; height: 22px; }
+.where { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+.where svg { width: 18px; height: 18px; }
+
+/* Wide sections: heading and text side by side, the picture below, the points across */
+.wide-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: end; margin-bottom: 48px; }
+.wide-head p { max-width: 46ch; }
+.points.row, .steps.row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; max-width: none; margin-top: 40px; }
+.wide .tvset { max-width: 860px; margin: 0 auto; }
+.wide-boost { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: center; padding: 32px; }
+.wide-boost .lanes { margin-top: 0; padding: 0 0 0 48px; border-top: 0; border-left: 1px solid var(--line); }
+.wide-boost .demo-note { grid-column: 1 / -1; margin-top: 24px; }
 
 /* Device frames */
 .phone { width: 270px; border-radius: 38px; padding: 8px; background: #25212b; box-shadow: 0 0 0 1px #3a3442, 0 30px 60px -20px #000; }
@@ -192,31 +224,33 @@ section.part { padding-top: 96px; }
 .win-row span { color: #a1a1a6; }
 
 /* ---------- Game Boost ---------- */
-.boost { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 24px 28px 22px; min-width: 0; }
+.boost { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 24px 28px 22px; min-width: 0; }
 .boost-flow { width: 100%; height: auto; display: block; }
 .boost-flow text { fill: var(--muted); font: 500 17px var(--body); }
-.boost-flow text.name { fill: var(--bright); font: 600 18px var(--display); }
-.boost-flow .plate { fill: var(--ink); stroke: var(--line); }
+.boost-flow text.name { fill: var(--bright); font: 500 18px var(--display); }
+.boost-flow .plate { fill: none; stroke: none; }
 .boost-flow .dev { fill: none; stroke: var(--bright); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .lanes { display: grid; gap: 18px; margin-top: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
 .lane-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .lane-top b { color: var(--bright); font-weight: 600; }
-.lane-top .mbps { font: 700 1.45rem/1 var(--display); color: var(--bright); white-space: nowrap; }
-.lane-top .mbps small { font: 500 0.9rem var(--body); color: var(--muted); margin-left: 3px; }
+.lane-top .mbps { font: 500 1.4rem/1 var(--mono); color: var(--bright); white-space: nowrap; letter-spacing: -0.02em; }
+.lane-top .mbps small { font: 400 0.9rem var(--body); color: var(--muted); margin-left: 3px; }
 .lane .bar { margin: 10px 0 8px; }
-.lane.slow .bar i { background: #6f6480; }
+.lane.slow .bar i { --wifi: 100%; }          /* Wi-Fi alone: all purple */
+.lane:not(.slow) .bar i { --wifi: 61%; }     /* 26.3 of 42.9 Mbps came over Wi-Fi */
+.lane-stats { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .lane-stats { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.93rem; }
 .lane-stats > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .boost .demo-note { margin-top: 16px; }
 .steps { list-style: none; padding: 0; margin: 28px 0 0; max-width: 46ch; counter-reset: s; }
 .steps li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); counter-increment: s; }
-.steps li::before { content: counter(s); width: 26px; height: 26px; border-radius: 7px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); color: var(--lav); font: 600 0.9rem/26px var(--display); text-align: center; }
+.steps li::before { content: counter(s); color: var(--dim); font: 400 0.95rem/1.55 var(--mono); }
 .steps b { color: var(--bright); font-weight: 600; }
 
 /* ---------- Browser: a small desktop, drawn 560 px wide and scaled to fit ---------- */
 .scene-fit { width: 100%; max-width: 560px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 18px; }
 .scene { position: absolute; left: 0; top: 0; width: 560px; height: 400px; transform-origin: 0 0; overflow: hidden;
-  background: radial-gradient(120% 90% at 85% 100%, #2a1d3a 0%, #17141b 55%); border: 1px solid var(--line); border-radius: 18px; }
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
 .bw { position: absolute; left: 22px; top: 22px; width: 470px; border-radius: 12px; background: #f4f2f7; color: #26222c; box-shadow: 0 30px 50px -24px #000; overflow: hidden; font-size: 13.5px; }
 .bw-bar { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #e3dfe8; }
 .bw-dots { display: flex; gap: 6px; }
@@ -253,6 +287,7 @@ section.part { padding-top: 96px; }
 .together { margin-top: 44px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
 .map { width: 100%; height: auto; }
 .map .link { fill: none; stroke: #4b4358; stroke-width: 1.6; stroke-dasharray: 1 7; stroke-linecap: round; }
+.map #m-5g { stroke: var(--lav); opacity: .75; }
 .map .dev { fill: none; stroke: var(--bright); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .map .plate { fill: var(--panel); stroke: var(--line); }
 .map text { fill: var(--muted); font: 500 15px var(--body); text-anchor: middle; }
@@ -291,17 +326,17 @@ footer .brand img { width: 26px; height: 26px; }
 
 /* ---------- Numbers strip ---------- */
 .proof { margin-top: 30px; }
-.proof-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.proof-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .proof-grid > div { padding: 22px 24px 22px 0; }
 .proof-grid > div + div { padding-left: 24px; border-left: 1px solid var(--line); }
-.proof-grid b { display: block; font: 700 clamp(1.9rem, 3vw, 2.6rem)/1 var(--display); color: var(--bright); letter-spacing: -0.03em; margin-bottom: 8px; }
-.proof-grid b em { font-style: normal; color: var(--lav); }
-.proof-grid span { color: var(--muted); font-size: 0.95rem; display: block; max-width: 27ch; }
+.proof-grid b { display: block; font: 500 clamp(1.9rem, 3vw, 2.6rem)/1 var(--mono); color: var(--bright); letter-spacing: -0.03em; margin-bottom: 8px; }
+.proof-grid b em { font-style: normal; color: var(--muted); }
+.proof-grid span { color: var(--muted); font-size: 0.95rem; display: block; max-width: 34ch; }
 
 /* ---------- Your data, your rules: a phone with a daily limit, drawn 560 px wide and scaled to fit ---------- */
 .quota-fit { width: 100%; max-width: 560px; margin: 0 auto; position: relative; overflow: hidden; border-radius: 22px; }
-.quota { position: absolute; left: 0; top: 0; width: 560px; height: 336px; transform-origin: 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-.q-row { position: absolute; left: 22px; width: 288px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; grid-template-columns: 26px 1fr auto; column-gap: 11px; align-items: center; transition: border-color .4s; }
+.quota { position: absolute; left: 0; top: 0; width: 560px; height: 336px; transform-origin: 0 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.q-row { position: absolute; left: 24px; width: 284px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0; display: grid; grid-template-columns: 26px 1fr auto; column-gap: 11px; align-items: center; transition: border-color .4s; }
 .q-row svg { width: 24px; height: 24px; color: var(--purple); }
 .q-row.mob svg { color: var(--lav); }
 .q-row b { display: block; color: var(--bright); font-weight: 600; font-size: 15px; line-height: 1.25; }
@@ -316,11 +351,11 @@ footer .brand img { width: 26px; height: 26px; }
 .quota .lines-q { position: absolute; left: 0; top: 0; width: 560px; height: 230px; }
 .quota.capped .path.mob { stroke: #3a3442; opacity: 1; }
 .quota.capped .dot.mob { display: none; }
-.q-logo { position: absolute; left: 366px; top: 92px; width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 0 0 2px var(--purple); padding: 4px; background: var(--ink); }
+.q-logo { position: absolute; left: 366px; top: 92px; width: 50px; height: 50px; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); padding: 4px; background: var(--ink); }
 .q-total { position: absolute; left: 434px; top: 60px; text-align: right; width: 104px; }
-.q-total b { font: 700 30px/1 var(--display); color: var(--bright); letter-spacing: -0.02em; }
+.q-total b { font: 500 30px/1 var(--mono); color: var(--bright); letter-spacing: -0.03em; }
 .q-total span { display: block; color: var(--muted); font-size: 12.5px; margin-top: 4px; }
-.q-file { position: absolute; left: 22px; right: 22px; bottom: 20px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px 12px; font-size: 13.5px; }
+.q-file { position: absolute; left: 24px; right: 24px; bottom: 20px; border-top: 1px solid var(--line); padding: 14px 0 0; font-size: 13.5px; }
 .q-file div { display: flex; justify-content: space-between; gap: 12px; }
 .q-file b { color: var(--bright); font-weight: 600; }
 .q-file span { color: var(--muted); }
@@ -354,12 +389,12 @@ footer .brand img { width: 26px; height: 26px; }
 
 /* ---------- Questions ---------- */
 .faq-grid { margin-top: 36px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 64px; align-items: start; }
-.faq-grid h3 { color: var(--lav); font: 600 0.82rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 6px; }
+.faq-grid h3 { color: var(--muted); font: 400 0.95rem var(--body); margin: 0 0 8px; }
 .faq details { border-top: 1px solid var(--line); }
 .faq details:last-child { border-bottom: 1px solid var(--line); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; color: var(--bright); font-weight: 600; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; color: var(--bright); font-weight: 500; }
 .faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--lav); font: 500 1.35rem/1 var(--display); transition: transform .2s; flex: none; }
+.faq summary::after { content: "+"; color: var(--muted); font: 500 1.35rem/1 var(--display); transition: transform .2s; flex: none; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq summary:hover { color: #fff; }
 .faq details p { padding: 0 0 18px; color: var(--muted); max-width: 56ch; }
@@ -377,9 +412,9 @@ footer .brand img { width: 26px; height: 26px; }
 .support { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 56px; align-items: center; }
 .support .copy > p { max-width: 46ch; }
 .tabs-s { display: flex; gap: 8px; margin: 26px 0 0; }
-.tabs-s button { font: 600 0.95rem var(--body); color: var(--text); background: transparent; border: 0; box-shadow: inset 0 0 0 1px #4a4257;
+.tabs-s button { font: 500 0.95rem var(--body); color: var(--muted); background: transparent; border: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
   border-radius: 10px; padding: 9px 15px; cursor: pointer; }
-.tabs-s button[aria-selected="true"] { background: var(--purple); color: #fff; box-shadow: none; }
+.tabs-s button[aria-selected="true"] { background: var(--panel-2); color: var(--bright); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
 .coffee-btn { display: inline-block; margin-top: 22px; border-radius: 12px; }
 .coffee-btn img { width: 218px; height: auto; }
 .coffee-btn:hover { filter: brightness(1.06); }
@@ -397,11 +432,11 @@ footer .brand img { width: 26px; height: 26px; }
 body.ns-open #bmc-wbtn + div { display: none !important; }
 /* The coffee widget is for computers only (it isn't even loaded on phones); a desktop window made narrow hides it too. */
 @media (max-width: 899px) { #bmc-wbtn, #bmc-wbtn + div, #bmc-iframe { display: none !important; } }
-.ns-kick { color: var(--lav); font: 600 0.78rem var(--body); letter-spacing: 0.12em; text-transform: uppercase; }
+.ns-kick { color: var(--muted); font: 400 0.9rem var(--body); }
 .ns h3 { font-size: 1.35rem; margin: 2px 0 12px; }
 .ns ol { list-style: none; padding: 0; margin: 0; counter-reset: n; }
 .ns li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; padding: 7px 0; counter-increment: n; font-size: 0.95rem; color: var(--text); }
-.ns li::before { content: counter(n); width: 24px; height: 24px; border-radius: 50%; background: var(--purple); color: #fff; font: 600 0.82rem/24px var(--display); text-align: center; }
+.ns li::before { content: counter(n); width: 24px; height: 24px; border-radius: 50%; background: var(--panel-2); color: var(--muted); font: 400 0.82rem/24px var(--mono); text-align: center; }
 .ns li b { color: var(--bright); }
 .ns-close { position: absolute; right: 12px; top: 12px; width: 32px; height: 32px; border: 0; background: transparent; color: var(--muted); border-radius: 8px; cursor: pointer; font-size: 18px; }
 .ns-close:hover { background: var(--panel-2); color: var(--bright); }
@@ -420,6 +455,10 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   .support { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .support .qr-wrap { justify-self: center; }
   .split.flip > .copy { order: 0; }
+  .wide-head { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 32px; }
+  .points.row, .steps.row { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .wide-boost { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+  .wide-boost .lanes { padding: 20px 0 0; margin-top: 16px; border-left: 0; border-top: 1px solid var(--line); }
   .get-grid { grid-template-columns: 1fr; }
   .get-grid > div { padding: 30px 0; border-left: 0; border-top: 1px solid var(--line); }
   .get-grid > div:first-child { border-top: 0; padding-top: 0; }
@@ -475,14 +514,14 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
     <a href="#setup">Setup</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn small" href="#get">Download</a>
+  <a class="btn small quiet" href="#get">Download</a>
 </header>
 
 <main>
 <!-- ============================ Hero ============================ -->
 <section class="wrap hero">
   <div class="hero-text">
-    <h1><span class="nb">Wi-Fi</span> and mobile data, on the same download.</h1>
+    <h1><span class="nb">Wi-Fi</span> and mobile data, on the same download</h1>
     <div class="hero-side">
       <p class="lede">FetchKosh splits a file into parts and pulls them over both connections at once, so big files finish sooner. It also plays your files on your TV, moves them between your phone and PC, and speeds up Steam and Epic Games downloads.</p>
       <div class="actions">
@@ -551,8 +590,6 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   <div class="proof-grid">
     <div><b class="num">3</b><span>connections on one file: Ethernet, <span class="nb">Wi-Fi</span> and your phone's 5G</span></div>
     <div><b class="num">1.6<em>&times;</em></b><span>faster Steam download in our test, 26.3 to 42.9 Mbps</span></div>
-    <div><b class="num">1 GB</b><span>a day for the phone's data, or any limit you choose</span></div>
-    <div><b class="num">2 AM</b><span>Scheduled downloads start while you sleep</span></div>
   </div>
 </section>
 
@@ -561,7 +598,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   <div class="split">
     <div class="copy">
       <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></svg>On your Android phone</div>
-      <h2>Your phone has two connections. Use both.</h2>
+      <h2>Your phone has two connections, so use both</h2>
       <p>Paste a link, or share one to FetchKosh from any app. The speed card at the top shows what each connection is giving you and the total.</p>
       <ul class="points">
         <li><b>You set the limit.</b> Give mobile data a daily cap (500 MB to 5 GB), or switch to <span class="nb">Wi-Fi</span> only with one tap.</li>
@@ -579,24 +616,20 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 </section>
 
 <!-- ============================ TV ============================ -->
-<section class="wrap part" id="tv">
-  <div class="split flip">
-    <div class="copy">
-      <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7"/></svg>On your Android TV</div>
-      <h2>Watch it on the TV. Your phone is the remote.</h2>
-      <p>Videos, photos and music play on the TV straight from your phone or PC, over your home <span class="nb">Wi-Fi</span>. Full quality, instant skipping, and no internet needed.</p>
-      <ul class="points">
-        <li><b>Scan to connect.</b> The TV shows a code; scan it with your phone. Nothing to type.</li>
-        <li><b>A real remote.</b> Play, pause, drag to any point, skip 10 seconds, volume, audio track and subtitles.</li>
-        <li><b>Keep a copy.</b> Save shared files on the TV, or on a USB drive plugged into it.</li>
-      </ul>
-    </div>
-    <div class="tvset">
+<section class="wrap part wide" id="tv">
+  <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7"/></svg>On your Android TV</div>
+  <div class="wide-head"><h2>Watch it on the TV, with your phone as the remote</h2>
+    <p>Videos, photos and music play on the TV straight from your phone or PC, over your home <span class="nb">Wi-Fi</span>. Full quality, instant skipping, and no internet needed.</p></div>
+  <div class="tvset">
       <div class="tv"><img src="img/tv-library.webp" width="1440" height="810" loading="lazy" alt="FetchKosh on a TV, listing videos and music shared from a PC"></div>
       <div class="tv-stand"></div>
       <div class="phone"><img src="img/phone-remote.webp" width="600" height="1067" loading="lazy" alt="The phone as a remote: pause, skip, volume, audio and subtitles for Big Buck Bunny playing on Living Room TV"></div>
     </div>
-  </div>
+  <ul class="points row">
+        <li><b>Scan to connect.</b> The TV shows a code; scan it with your phone. Nothing to type.</li>
+        <li><b>A real remote.</b> Play, pause, drag to any point, skip 10 seconds, volume, audio track and subtitles.</li>
+        <li><b>Keep a copy.</b> Save shared files on the TV, or on a USB drive plugged into it.</li>
+      </ul>
 </section>
 
 <!-- ============================ PC ============================ -->
@@ -604,7 +637,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   <div class="split">
     <div class="copy">
       <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4.5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg>On your Windows PC</div>
-      <h2>Every connection the PC has, and your phone's 5G too.</h2>
+      <h2>Every connection the PC has, and your phone's 5G too</h2>
       <p>FetchKosh for Windows downloads over Ethernet, <span class="nb">Wi-Fi</span> and USB tethering together. With the phone app on the same <span class="nb">Wi-Fi</span>, your phone's mobile data joins in as one more connection.</p>
       <ul class="points">
         <li><b>No hotspot to set up.</b> The PC finds your phone by itself. Pair once with a code.</li>
@@ -664,13 +697,13 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   <div class="split flip">
     <div class="copy">
       <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4.2-5"/></svg>On your Windows PC</div>
-      <h2>Your data, your rules.</h2>
+      <h2>You decide how much data it uses</h2>
       <p>Mobile data costs money and other people use the internet too. FetchKosh lets you decide how much of each connection it may use, and when.</p>
       <ul class="points">
         <li><b>A daily data limit.</b> Give your phone 1 GB a day, or any amount. When it's used up, FetchKosh carries on over <span class="nb">Wi-Fi</span>, or pauses and picks up again after midnight.</li>
         <li><b>Speed limits.</b> For one connection or for everything, so others at home can still browse and video-call.</li>
         <li><b>Scheduled downloads.</b> Pick a time like 2 AM for night data, a time to stop, and whether the PC sleeps or shuts down when it's done. It can even wake the PC from sleep.</li>
-        <li><b>A mini window.</b> A small card on top of your other windows shows each download with a ring, and says Completed when it's in.</li>
+        <li><b>A mini window.</b> When a download starts, a small card shows its progress for 5 seconds, then hides by itself. Pick Mini window in the tray menu to keep it open.</li>
       </ul>
     </div>
     <div class="quota-fit" id="quota-fit">
@@ -705,23 +738,14 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 </section>
 
 <!-- ============================ Game Boost ============================ -->
-<section class="wrap part" id="games">
-  <div class="split flip">
-    <div class="copy">
-      <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.3 2.3 0 0 1-3.9.9L14.5 16h-5l-1.9 2.1a2.3 2.3 0 0 1-3.9-.9l-1-3.4A4.5 4.5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg>Game Boost, on your Windows PC</div>
-      <h2>Steam and Epic Games downloads, over every connection.</h2>
-      <p>Game Boost hands the pieces of a game to all your connections at once: Ethernet, <span class="nb">Wi-Fi</span> and your phone's 5G. Steam or Epic Games still does the downloading and installs the game as usual.</p>
-      <ol class="steps">
-        <li><span><b>Switch on Steam or Epic Games</b> in the Game Boost tab. The first time, Windows shows a pop-up called "User Account Control": click Yes.</span></li>
-        <li><span><b>Restart the launcher.</b></span></li>
-        <li><span><b>Download your game</b> and keep FetchKosh open while it runs.</span></li>
-      </ol>
-      <p class="fine">Switch it off, or close FetchKosh, and Steam and Epic Games download the normal way again. Not getting more speed? The Game Boost tab checks what's missing.</p>
-    </div>
-    <div class="boost" id="boost">
+<section class="wrap part wide" id="games">
+  <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.3 2.3 0 0 1-3.9.9L14.5 16h-5l-1.9 2.1a2.3 2.3 0 0 1-3.9-.9l-1-3.4A4.5 4.5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg>Game Boost, on your Windows PC</div>
+  <div class="wide-head"><h2>Steam and Epic Games downloads, over every connection</h2>
+    <p>Game Boost hands the pieces of a game to all your connections at once: Ethernet, <span class="nb">Wi-Fi</span> and your phone's 5G. Steam or Epic Games still does the downloading and installs the game as usual.</p></div>
+  <div class="boost wide-boost" id="boost">
       <svg class="boost-flow" viewBox="0 0 540 170" role="img" aria-label="Wi-Fi and the phone's 5G both feed FetchKosh, which feeds Steam and Epic Games">
         <defs>
-          <symbol id="pad" viewBox="0 0 24 24"><g fill="none" stroke="#E2CFF6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.3 2.3 0 0 1-3.9.9L14.5 16h-5l-1.9 2.1a2.3 2.3 0 0 1-3.9-.9l-1-3.4A4.5 4.5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01" stroke-width="2.2"/></g></symbol>
+          <symbol id="pad" viewBox="0 0 24 24"><g fill="none" stroke="#9d95a8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.5 4.5 0 0 1 4.3 5.8l-1 3.4a2.3 2.3 0 0 1-3.9.9L14.5 16h-5l-1.9 2.1a2.3 2.3 0 0 1-3.9-.9l-1-3.4A4.5 4.5 0 0 1 7 8Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01" stroke-width="2.2"/></g></symbol>
         </defs>
         <path id="g-wifi" class="path wifi" d="M96 40 C190 40 205 85 286 85"/>
         <path id="g-5g" class="path mob" d="M96 130 C190 130 205 85 286 85"/>
@@ -738,7 +762,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
         <use href="#pad" x="404" y="109" width="28" height="28"/>
         <text class="name" x="440" y="129">Epic Games</text>
       </svg>
-      <div class="lanes num">
+      <div class="lanes">
         <div class="lane slow">
           <div class="lane-top"><b><span class="nb">Wi-Fi</span> alone</b><span class="mbps">26.3<small>Mbps</small></span></div>
           <div class="bar"><i id="ln-1"></i></div>
@@ -751,8 +775,13 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
         </div>
       </div>
       <p class="demo-note">Speeds measured on our test PC with a Steam download; the race is sped up. Your gain depends on your own connections.</p>
-    </div>
   </div>
+  <ol class="steps row">
+        <li><span><b>Switch on Steam or Epic Games</b> in the Game Boost tab. The first time, Windows shows a pop-up called "User Account Control": click Yes.</span></li>
+        <li><span><b>Restart the launcher.</b></span></li>
+        <li><span><b>Download your game</b> and keep FetchKosh open while it runs.</span></li>
+      </ol>
+  <p class="fine" style="margin-top:20px">Switch it off, or close FetchKosh, and Steam and Epic Games download the normal way again. Not getting more speed? The Game Boost tab checks what's missing.</p>
 </section>
 
 <!-- ============================ Browser ============================ -->
@@ -760,7 +789,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   <div class="split">
     <div class="copy">
       <div class="where"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.8 5.8 3.8 9s-1.2 6.2-3.8 9c-2.6-2.8-3.8-5.8-3.8-9S9.4 5.8 12 3Z"/></svg>With your browser</div>
-      <h2>Click download in your browser. FetchKosh takes it from there.</h2>
+      <h2>Click download in your browser and FetchKosh takes it from there</h2>
       <p>The FetchKosh extension for Chrome, Edge<span class="ff-off"> and Brave</span><span class="ff-on" hidden>, Brave and Firefox</span> hands your browser's downloads to the Windows app. It comes with the app, and the app shows you how to add it.</p>
       <ul class="points">
         <li><b>You know when it starts and when it's done.</b> "Download started" from the browser, then "Download complete" from Windows, with the file's size and folder.</li>
@@ -794,7 +823,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 
 <!-- ============================ Together ============================ -->
 <section class="wrap part" id="together">
-  <h2>Three apps that find each other on your <span class="nb">Wi-Fi</span>.</h2>
+  <h2>Three apps that find each other on your <span class="nb">Wi-Fi</span></h2>
   <div class="together">
     <svg class="map" viewBox="0 0 620 440" role="img" aria-label="The phone, the PC and the TV connect to each other over home Wi-Fi">
       <path id="m-pt" class="link" d="M150 318 C170 210 230 140 290 112"/>
@@ -818,10 +847,10 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
       <text x="310" y="404">phone's 5G</text>
     </svg>
     <ul class="ways">
-      <li><i style="background:#E2CFF6"></i><div><b>Phone to TV</b>Play what's on your phone, and control it from the phone.</div></li>
-      <li><i style="background:#a877e6"></i><div><b>PC to TV</b>Share a folder from the Windows app and pick what to watch on the TV.</div></li>
-      <li><i style="background:#ffffff"></i><div><b>Phone and PC</b>Files and links go both ways, with progress on both screens.</div></li>
-      <li><i style="background:#FFB400"></i><div><b>Phone's 5G to PC</b>The PC borrows your mobile data for its downloads. Your daily limit still applies.</div></li>
+      <li><i style="background:#6f6878"></i><div><b>Phone to TV</b>Play what's on your phone, and control it from the phone.</div></li>
+      <li><i style="background:#6f6878"></i><div><b>PC to TV</b>Share a folder from the Windows app and pick what to watch on the TV.</div></li>
+      <li><i style="background:#6f6878"></i><div><b>Phone and PC</b>Files and links go both ways, with progress on both screens.</div></li>
+      <li><i style="background:#E2CFF6"></i><div><b>Phone's 5G to PC</b>The PC borrows your mobile data for its downloads. Your daily limit still applies.</div></li>
     </ul>
   </div>
   <p class="fine" style="margin-top:22px; max-width:70ch">A TV or PC connects only after you approve it on your phone, and you can remove it at any time. Lending mobile data to a PC works like a hotspot, so check that your plan allows it.</p>
@@ -829,7 +858,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 
 <!-- ============================ Smaller things ============================ -->
 <section class="wrap part">
-  <h2>The smaller things.</h2>
+  <h2>The smaller things</h2>
   <div class="small-things">
     <div><h3>Pause and resume</h3><p>Even after closing the app or restarting the phone. Nothing starts over.</p></div>
     <div><h3>A queue you control</h3><p>Choose how many downloads run at once and drag the rest into order.</p></div>
@@ -850,7 +879,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 
 <!-- ============================ Setup ============================ -->
 <section class="wrap part" id="setup">
-  <h2>Set up in two minutes.</h2>
+  <h2>Set up in two minutes</h2>
   <div class="setup-grid">
     <div>
       <h3>The Windows app</h3>
@@ -872,7 +901,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
       </ol>
       <div class="ff" id="ff-box" hidden>
         <p><b>Firefox:</b> add it from Firefox Add-ons in one click.</p>
-        <a class="btn small" href="https://addons.mozilla.org/firefox/addon/fetchkosh/">Add to Firefox</a>
+        <a class="btn small quiet" href="https://addons.mozilla.org/firefox/addon/fetchkosh/">Add to Firefox</a>
       </div>
     </div>
     <div>
@@ -890,7 +919,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 
 <!-- ============================ Questions ============================ -->
 <section class="wrap part" id="faq">
-  <h2>Questions, answered.</h2>
+  <h2>Questions and fixes</h2>
   <div class="faq-grid">
     <div class="faq">
       <h3>Common questions</h3>
@@ -915,7 +944,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 <!-- ============================ Download ============================ -->
 <section class="get" id="get">
   <div class="wrap">
-    <h2>Get FetchKosh.</h2>
+    <h2>Get FetchKosh</h2>
     <div class="get-grid">
       <div id="android-test">
         <h3>Android phone</h3>
@@ -939,7 +968,6 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
         <p class="fine" style="margin-top:0">Then on your phone: FetchKosh, TV tab, Scan the TV's code.</p>
       </div>
     </div>
-    <p class="smart"><b>Windows says "Windows protected your PC"?</b> Click <b>More info</b>, then <b>Run anyway</b>. Windows shows this for new apps that aren't signed with a paid certificate yet.</p>
     <div class="verify" id="verify" hidden>
       <p><b>Check your download.</b> The SHA-256 of <span id="v-name">FetchKosh-setup.exe</span> (<span id="v-ver"></span>):</p>
       <div class="hash"><code id="v-hash"></code><button type="button" id="v-copy">Copy</button></div>
@@ -951,8 +979,8 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
 <section class="wrap part" id="support">
   <div class="support">
     <div class="copy">
-      <h2>Like FetchKosh? Buy me a coffee.</h2>
-      <p>FetchKosh is free. If it saves you time, a coffee keeps it going. Thank you!</p>
+      <h2>Like FetchKosh? Buy me a coffee</h2>
+      <p>FetchKosh is free. If it saves you time, a coffee keeps it going. Thank you.</p>
       <div class="tabs-s" role="tablist" aria-label="How to support" id="s-tabs">
         <button type="button" role="tab" data-k="upi" aria-selected="false">UPI (India)</button>
         <button type="button" role="tab" data-k="coffee" aria-selected="true">Buy Me a Coffee</button>
@@ -1018,11 +1046,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   }
   dots("h", [["h-wifi", "wifi", 3, 2.1], ["h-mob", "mob", 3, 2.6], ["h-out", "out", 3, 1.5]]);
   dots("v", [["v-wifi", "wifi", 2, 1.7], ["v-mob", "mob", 2, 2.1], ["v-out", "out", 2, 1.1]]);
-  // The map: slow, one or two dots a line. The last value true = travels the other way.
-  dots("m", [["m-pt", "mob", 2, 6, 3.2], ["m-ct", "wifi", 2, 6, 3.2], ["m-pc", "out", 1, 5, 3.2], ["m-pc", "out", 1, 5, 3.2, true], ["m-5g", "amber", 2, 5, 3.2]]);
-  dots("b", [["b-1", "pc", 2, 1.6, 2.6], ["b-2", "pc", 2, 1.4, 2.6], ["b-3", "pc", 2, 1.9, 2.6], ["b-out", "pc", 2, 1.2, 2.6]]);
   dots("g", [["g-wifi", "wifi", 3, 2.2, 4], ["g-5g", "mob", 3, 2.6, 4], ["g-steam", "out", 2, 1.5, 4], ["g-epic", "out", 2, 1.5, 4]]);
-  document.querySelectorAll(".dot.amber").forEach(function (c) { c.style.fill = "#FFB400"; });
 
   // ---- The download demo. Change the example files and speeds here. ----
   var FILES = [
@@ -1047,7 +1071,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
     if (rest > 0) {           // just finished: show how long it took
       $("f-bar").style.width = "100%";
       $("f-size").innerHTML = '<span class="file-done">Done in ' + time(took) + "</span>";
-      $("f-left").textContent = time(wifiOnly - took) + (demo.classList.contains("fitted") ? " faster" : " faster than Wi-Fi alone");
+      $("f-left").textContent = time(wifiOnly - took) + (demo.classList.contains("fitted") || demo.classList.contains("stacked") ? " faster" : " faster than Wi-Fi alone");
       return;
     }
     $("spd-wifi").textContent = w.toFixed(1) + " MB/s";
@@ -1055,6 +1079,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
     $("f-total").textContent = total.toFixed(1);
     $("f-name").textContent = f.name;
     $("f-bar").style.width = (100 * done / f.mb).toFixed(1) + "%";
+    $("f-bar").style.setProperty("--wifi", (100 * w / total).toFixed(0) + "%");
     $("f-size").textContent = size(done) + " of " + size(f.mb);
     $("f-left").textContent = time((f.mb - done) / total) + " left";
     return total;
@@ -1107,7 +1132,8 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
   // Narrow screens: the demo keeps its landscape layout, drawn 716 px wide and scaled to fit
   var demoFit = $("demo-fit"), demoGrid = demoFit.firstElementChild;
   function fitDemo() {
-    var w = demoFit.clientWidth, small = w < 860;
+    var w = demoFit.clientWidth, stack = w < 560, small = !stack && w < 860;   // phones: stacked, tablets: scaled
+    demo.classList.toggle("stacked", stack);
     demo.classList.toggle("fitted", small);
     if (small) {
       var k = w / 716;
@@ -1203,6 +1229,7 @@ body.ns-open #bmc-wbtn + div { display: none !important; }
     $("q-meter").style.width = Math.min(100, qUsed / Q_CAP * 100).toFixed(1) + "%";
     $("q-tot").textContent = tot.toFixed(1);
     $("q-bar").style.width = (100 * qDone / Q_FILE).toFixed(1) + "%";
+    $("q-bar").style.setProperty("--wifi", (100 * w / tot).toFixed(0) + "%");
     $("q-pct").textContent = Math.floor(100 * qDone / Q_FILE) + "%";
     $("q-size").textContent = size(qDone) + " of " + size(Q_FILE);
     $("q-left").textContent = qCapped ? "over Wi-Fi" : "";
